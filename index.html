@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alluri Chaitanya | Python Backend Developer</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --page: #edf3f2;
+      --card: white;
+      --ink: #142e38;
+      --muted: #526972;
+      --line: #e2ebeb;
+      --chip: #eff6f5;
+      --accent: #12786f;
+      --sky: #ade3df;
+      --haze: #ffe6bd;
+      --sun: #fff6d3;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #09161e;
+      --card: #142731;
+      --ink: #f1faf9;
+      --muted: #b0c7cf;
+      --line: #2c424c;
+      --chip: #203b44;
+      --accent: #72e3cd;
+      --sky: #142843;
+      --haze: #547793;
+      --sun: #daffff;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(100%, 420px);
+      min-width: 0;
+      position: relative;
+      text-align: center;
+      background: var(--card);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px #071f2f1a, 0 2px 6px #071f2f08;
+    }
+    .landscape { display: block; width: 100% }
+    #theme {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    #theme:hover { color: var(--accent) }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+    .day, [data-theme="dark"] .night { display: none }
+    [data-theme="dark"] .day { display: block }
+    .avatar {
+      position: relative;
+      width: 104px;
+      margin: -52px auto 0;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: #133846;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    h1 { font-size: clamp(1.45rem, 7vw, 1.9rem); letter-spacing: -.035em; margin: 12px 0 0; overflow-wrap: anywhere }
+    p { margin: 2px 10px 0; color: var(--muted); font-size: 1.06rem }
+    section { margin: 20px 6%; border-top: 1px solid var(--line); padding-top: 16px }
+    h2 { margin: 0; text-transform: uppercase; font-size: .72rem; letter-spacing: .16em; color: var(--muted) }
+    ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; list-style: none; margin: 15px 0 0; padding: 0 }
+    li button { border: 0; color: inherit; font: inherit; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 7px; background: var(--chip); border-radius: 12px; padding: 9px 10px; font-size: .92rem; font-weight: 600 }
+    li svg { width: 19px; height: 19px; color: var(--accent) }
+  
+    .intro, .locations, section p, #feedback {
+      font-size: .9rem;
+      margin: 10px 6% 0;
+      text-wrap: balance;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 16px;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: 600;
+      background: #e1f7ea;
+      color: #12643c;
+    }
+    [data-theme="dark"] .badge { background: #163f35; color: #9bf2bd }
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #22be68;
+      border-radius: 50%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .badge::before { animation: pulse 2.6s ease-in-out infinite }
+      @keyframes pulse { 50% { box-shadow: 0 0 0 5px #22be682e } }
+    }
+    .locations { margin-top: 6px; font-size: .85rem }
+    li button::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border: solid var(--accent);
+      border-width: 0 2px 2px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    li button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg) }
+    li button:hover, li button[aria-expanded="true"], .actions a:hover {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 6% 25px;
+    }
+    .actions a {
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--chip);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .actions #save { grid-column: 1 / -1; background: var(--accent); color: var(--card) }
+    #save:hover { filter: brightness(.93) }
+    #feedback { color: var(--accent); margin: -12px 6% 20px }
+    #feedback:empty { margin: 0 }
+    @media (max-width: 440px) {
+      .actions { grid-template-columns: 1fr }
+      ul { gap: 6px }
+      li button { padding-inline: 7px; gap: 5px }
+    }
+    @media (max-width: 375px) {
+      li svg { display: none }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="landscape" viewBox="0 0 420 158" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset="1" stop-color="var(--haze)"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H420V158H0Z"/>
+      <circle cx="123" cy="65" r="32" fill="var(--sun)" opacity=".24"/>
+      <circle cx="123" cy="65" r="24" fill="var(--sun)"/>
+      <path fill="#468f96" opacity=".55" d="M0 64L60 91 97 80 135 91 205 57 266 87 327 50 420 93V158H0Z"/>
+      <path fill="#327e83" d="M0 51L47 72 83 78 168 116 254 81 312 98 420 65V158H0Z"/>
+      <path fill="#1d5865" d="M0 90Q70 91 177 144L289 104 350 91 420 70V158H0Z"/>
+      <path fill="#113844" d="M0 107Q67 114 153 149L259 145Q361 105 420 103V158H0Z"/>
+      <path stroke="var(--ink)" fill="none" stroke-width="1.6" stroke-linecap="round" d="M220 35q5 0 8 5 2-5 8-6m10-10q4 0 6 3 2-4 6-4"/>
+    </svg>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path class="night" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      </svg>
+    </button>
+    <div class="avatar" aria-hidden="true">AC</div>
+    <h1>Alluri Chaitanya</h1>
+    <p>Python Backend Developer</p>
+    <p class="intro">B.Tech IT (Honors) graduate with 8.9 CGPA, building reliable backend services.</p>
+    <span class="badge">Open to work</span>
+    <p class="locations">Immediate joiner &middot; Hyderabad, Bangalore, Chennai</p>
+    <section>
+      <h2>Technical skills</h2>
+      <ul>
+        <li><button type="button" aria-expanded="false" aria-controls="Python"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Python</button></li>
+        <li><button type="button" aria-expanded="false" aria-controls="SQL"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>SQL</button></li>
+        <li><button type="button" aria-expanded="false" aria-controls="AWS"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9Z"/></svg>AWS</button></li>
+      </ul>
+      <p hidden id="Python">Python powers backend services and APIs.</p>
+      <p hidden id="SQL">SQL queries and updates relational data.</p>
+      <p hidden id="AWS">AWS hosts applications and databases in the cloud.</p>
+    </section>
+    <div class="actions">
+      <a id="linkedin" href="https://www.linkedin.com/in/chaitanya-alluri-93b695440">LinkedIn</a>
+      <a id="github" href="https://github.com/Chaitanyaalluri09">GitHub</a>
+      <a id="save" download="Alluri-Chaitanya.vcf">Save Contact</a>
+    </div>
+    <p id="feedback" role="status"></p>
+  </main>
+  <script>
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const toggle = document.querySelector('#theme');
+    let choice;
+    try { choice = localStorage.getItem('profile-theme'); } catch {}
+
+    function applyTheme() {
+      const theme = choice || (system.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    toggle.addEventListener('click', () => {
+      choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try { localStorage.setItem('profile-theme', choice); } catch {}
+    });
+    system.addEventListener('change', applyTheme);
+    applyTheme();
+
+    document.querySelectorAll('li button').forEach(chip => {
+      const description = document.getElementById(chip.getAttribute('aria-controls'));
+      chip.addEventListener('click', () => {
+        description.hidden = !description.hidden;
+        chip.setAttribute('aria-expanded', String(!description.hidden));
+      });
+    });
+
+    const contact = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Alluri;Chaitanya;;;',
+      'FN:Alluri Chaitanya',
+      'TITLE:Python Backend Developer',
+      'TEL;TYPE=CELL:+919290005332',
+      'URL:' + document.getElementById('linkedin').href,
+      'URL:' + document.getElementById('github').href,
+      'END:VCARD', ''
+    ].join('\r\n');
+    const save = document.getElementById('save');
+    save.href = URL.createObjectURL(new Blob([contact], { type: 'text/vcard;charset=utf-8' }));
+    const feedback = document.getElementById('feedback');
+    let timeout;
+    save.addEventListener('click', () => {
+      clearTimeout(timeout);
+      feedback.textContent = 'Contact saved to a file. Open it to add to Contacts.';
+      timeout = setTimeout(() => { feedback.textContent = ''; }, 6500);
+    });
+  </script>
+</body>
+</html>
